@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrgLens Agent</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f8fb;color:#182233}
+    main{max-width:1100px;margin:auto;padding:32px 18px}
+    h1{font-size:48px;margin:0 0 8px}
+    .layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+    .panel{background:white;border:1px solid #dce3ee;border-radius:8px;padding:18px}
+    label{display:block;font-weight:700;margin-top:12px}
+    textarea,select{width:100%;box-sizing:border-box;border:1px solid #c9d3e2;border-radius:7px;padding:10px;margin-top:6px}
+    button{background:#155eef;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;margin-top:14px;cursor:pointer}
+    .memo{white-space:pre-wrap;background:#101828;color:#edf4ff;border-radius:8px;padding:16px;min-height:420px}
+    .pill{display:inline-block;background:#eef4ff;border:1px solid #c8d9ff;border-radius:999px;padding:5px 8px;margin:4px;font-size:12px}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>OrgLens Agent</h1>
+  <p>Diagnose whether a team needs hiring, process redesign, automation, outsourcing, or role clarification.</p>
+  <div class="layout">
+    <section class="panel">
+      <label>Team Goal</label>
+      <textarea id="goal" rows="3">Launch a weekly insight report for enterprise customers without delaying roadmap work.</textarea>
+      <label>Bottleneck</label>
+      <textarea id="bottleneck" rows="4">Product managers spend too much time collecting scattered data and rewriting updates. Ownership is unclear between product, data, and operations.</textarea>
+      <label>Current Capacity</label>
+      <select id="capacity"><option>temporary spike</option><option>long-term gap</option><option>unclear ownership</option><option>tooling issue</option></select>
+      <button id="run">Generate decision memo</button>
+      <p><span class="pill">human approval required</span><span class="pill">structured output</span><span class="pill">audit-ready</span></p>
+    </section>
+    <section class="panel">
+      <div id="memo" class="memo"></div>
+    </section>
+  </div>
+</main>
+<script>
+function diagnose(){
+  const cap=capacity.value;
+  const hire=cap==="long-term gap";
+  const tool=cap==="tooling issue"||bottleneck.value.toLowerCase().includes("collecting");
+  memo.textContent=`ORG DIAGNOSIS MEMO
+
+Observed problem
+- ${goal.value}
+- ${bottleneck.value}
+
+Primary diagnosis
+- ${tool?"Tooling and workflow evidence is stronger than pure headcount evidence.":"The issue requires more evidence before choosing a hiring path."}
+
+Options compared
+1. Hire: ${hire?"recommended only if this gap remains for two planning cycles":"not first choice yet"}
+2. Process redesign: clarify owner, source checklist, review SLA
+3. Automation: create report collection workflow and evidence store
+4. Outsourcing: useful for one-time research, weak for recurring product judgment
+
+Recommended next action
+- Run a 2-week pilot using process redesign + lightweight automation.
+- Approve hiring only if throughput remains blocked after ownership and tooling are fixed.
+
+Human approval checkpoint
+- Business owner must confirm scope, risk, and success metric before any JD is generated.`;
+}
+run.onclick=diagnose; diagnose();
+</script>
+</body>
+</html>
+

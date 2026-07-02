@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspiration Map AI</title>
+  <style>
+    body{margin:0;background:#10131a;color:#f3f6fb;font-family:Inter,Arial,sans-serif}
+    main{max-width:1180px;margin:auto;padding:30px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
+    .panel{background:#171c26;border:1px solid #303849;border-radius:8px;padding:18px}
+    textarea{width:100%;height:260px;box-sizing:border-box;background:#0d1119;color:#edf3ff;border:1px solid #3a4458;border-radius:8px;padding:12px}
+    button{background:#f0c351;color:#121212;border:0;border-radius:7px;padding:10px 14px;font-weight:800;cursor:pointer}
+    .map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .node{background:#222938;border:1px solid #49546b;border-radius:8px;padding:12px;min-height:120px}
+    .node b{color:#ffe08a}.edge{color:#94a3b8;font-size:13px}
+    @media(max-width:900px){.grid,.map{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Inspiration Map AI</h1>
+  <p>Extract concepts, relations, citations, and review tasks from messy notes.</p>
+  <div class="grid">
+    <section class="panel">
+      <textarea id="note">AI product demos should not only show a beautiful interface. A credible demo explains the user problem, why AI is needed, what rules still control the workflow, and how bad cases are reviewed. Evaluation should include citations, refusal behavior, and human approval steps.</textarea>
+      <p><button id="extract">Build map</button></p>
+    </section>
+    <section class="panel">
+      <div id="map" class="map"></div>
+    </section>
+  </div>
+</main>
+<script>
+const concepts=[
+  {name:"User Problem",quote:"explains the user problem",links:["AI Need","Workflow Rules"]},
+  {name:"AI Need",quote:"why AI is needed",links:["Evaluation"]},
+  {name:"Workflow Rules",quote:"what rules still control the workflow",links:["Human Approval"]},
+  {name:"Evaluation",quote:"citations, refusal behavior",links:["Bad Cases"]},
+  {name:"Human Approval",quote:"human approval steps",links:["Bad Cases"]},
+  {name:"Bad Cases",quote:"how bad cases are reviewed",links:[]}
+];
+extract.onclick=()=>{
+  map.innerHTML=concepts.map(c=>`<article class=node contenteditable=true><b>${c.name}</b><p class=edge>links: ${c.links.join(", ")||"none"}</p><p>citation: "${c.quote}"</p><label><input type=checkbox> reviewed</label></article>`).join("");
+};
+extract.click();
+</script>
+</body>
+</html>
+

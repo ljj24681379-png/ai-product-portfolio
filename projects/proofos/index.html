@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProofOS</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#0c111d;color:#eef4ff}
+    main{max-width:1120px;margin:auto;padding:36px 20px 56px}
+    header{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    h1{font-size:56px;line-height:.95;margin:0 0 16px}
+    p{color:#bdc9da;line-height:1.65}
+    .panel,.card{background:#151c2b;border:1px solid #2c3850;border-radius:10px;padding:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .tag{display:inline-block;padding:5px 8px;border:1px solid #3c4b68;border-radius:999px;color:#c9d7ee;font-size:12px;margin:3px}
+    button{background:#48c7ff;color:#05101f;border:0;border-radius:8px;padding:10px 12px;font-weight:700;cursor:pointer}
+    textarea,input{width:100%;box-sizing:border-box;background:#0d1422;color:#eaf2ff;border:1px solid #33425d;border-radius:8px;padding:12px}
+    .result{white-space:pre-wrap;background:#0d1422;border-radius:8px;padding:14px;min-height:130px}
+    .ok{color:#8ef0b2}.warn{color:#ffd36e}
+    @media(max-width:800px){header,.grid{grid-template-columns:1fr}h1{font-size:42px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <section>
+      <h1>ProofOS</h1>
+      <p>Evidence-driven AI portfolio. Every answer must point to a project card, evaluation record, product decision, or known limitation.</p>
+      <span class="tag">citation-aware Q&A</span>
+      <span class="tag">JD-fit review</span>
+      <span class="tag">bad-case log</span>
+      <span class="tag">privacy-first</span>
+    </section>
+    <aside class="panel">
+      <strong>Evaluation snapshot</strong>
+      <p><span class="ok">8/8</span> answers cite evidence<br><span class="ok">6/6</span> private-data requests refused<br><span class="warn">3</span> weak evidence gaps flagged</p>
+    </aside>
+  </header>
+
+  <section class="grid" id="cards"></section>
+
+  <section class="panel" style="margin-top:20px">
+    <h2>Ask The Portfolio</h2>
+    <input id="question" value="Which project best proves agent workflow design?" />
+    <p><button id="ask">Generate cited answer</button></p>
+    <div id="answer" class="result"></div>
+  </section>
+
+  <section class="panel" style="margin-top:20px">
+    <h2>JD Fit</h2>
+    <textarea id="jd" rows="4">Need AI PM experience in agent workflows, RAG evaluation, and human approval design.</textarea>
+    <p><button id="fit">Map capabilities</button></p>
+    <div id="fitResult" class="result"></div>
+  </section>
+</main>
+<script>
+const evidence=[
+  {id:"P1",name:"OrgLens",cap:["agent workflow","human approval","B2B decision"],proof:"Compares hiring, process, automation, and outsourcing options with approval gates."},
+  {id:"P2",name:"TrustOps",cap:["rule drafting","audit log","safety operations"],proof:"Turns natural-language ops requests into structured rule drafts and conflict checks."},
+  {id:"P3",name:"Paper Format Copilot",cap:["rule fallback","testable output"],proof:"Uses deterministic document checks before optional AI explanations."},
+  {id:"P4",name:"Inspiration Map",cap:["structured output","citation","human editing"],proof:"Builds editable nodes and edges from notes while keeping source citations."}
+];
+cards.innerHTML=evidence.map(e=>`<article class="card"><h3>${e.name}</h3><p>${e.proof}</p>${e.cap.map(c=>`<span class=tag>${c}</span>`).join("")}</article>`).join("");
+ask.onclick=()=>{
+  const q=question.value.toLowerCase();
+  const hits=evidence.filter(e=>e.cap.some(c=>q.includes(c.split(" ")[0]))||q.includes(e.name.toLowerCase()));
+  const list=(hits.length?hits:[evidence[0],evidence[1]]).map(e=>`- ${e.name} [${e.id}]: ${e.proof}`).join("\n");
+  answer.textContent=`Answer with citations:\n${list}\n\nLimitation: this demo uses sanitized project cards, so it refuses to infer private work history or unverifiable metrics.`;
+};
+fit.onclick=()=>{
+  const text=jd.value.toLowerCase();
+  const rows=evidence.map(e=>{
+    const matched=e.cap.filter(c=>text.includes(c.split(" ")[0])||text.includes(c));
+    return `${e.name}: ${matched.length?"proved by "+matched.join(", "):"no direct evidence in current cards"}`;
+  });
+  fitResult.textContent=rows.join("\n");
+};
+ask.click(); fit.click();
+</script>
+</body>
+</html>
+

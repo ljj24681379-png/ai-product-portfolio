@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustOps Rule Copilot</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#eef6f3;color:#10231c}
+    main{max-width:1120px;margin:auto;padding:30px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+    .panel{background:white;border:1px solid #cfe0d9;border-radius:8px;padding:18px}
+    textarea{width:100%;box-sizing:border-box;border:1px solid #b9d0c7;border-radius:7px;padding:12px}
+    button{background:#0f7a5b;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer;margin-right:8px}
+    pre{white-space:pre-wrap;background:#0d1f19;color:#e9fff7;border-radius:8px;padding:14px;min-height:300px}
+    .log{font-size:14px;color:#52645d;border-top:1px solid #dce8e3;padding-top:10px}
+    @media(max-width:850px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>TrustOps Rule Copilot</h1>
+  <p>Draft structured moderation rules from operations language, then review conflicts before approval.</p>
+  <div class="grid">
+    <section class="panel">
+      <textarea id="request" rows="7">For the next 7 days, find high-exposure posts with model risk score above 0.82 that have not been reviewed by a human. Notify the safety lead, but do not auto-block.</textarea>
+      <p><button id="draft">Draft rule</button><button id="approve">Approve draft</button></p>
+      <div class="log" id="log">No approvals yet.</div>
+    </section>
+    <section class="panel"><pre id="rule"></pre></section>
+  </div>
+</main>
+<script>
+let current=null, approvals=0;
+draft.onclick=()=>{
+  const text=request.value.toLowerCase();
+  current={
+    status:"draft",
+    filters:{exposure:text.includes("high")?"high":"any", risk_score_min:text.match(/0\.\d+/)?.[0]||"0.80", review_status:"unreviewed"},
+    action:text.includes("do not auto-block")?"notify_only":"requires_review",
+    owner:"safety_lead",
+    duration:text.includes("7")?"7 days":"manual review",
+    conflicts:["No auto-block conflict detected","Scope requires human approval before activation"],
+    audit:["drafted_from_natural_language","awaiting_approval"]
+  };
+  rule.textContent=JSON.stringify(current,null,2);
+};
+approve.onclick=()=>{
+  if(!current){draft.click();}
+  current.status="approved_pending_engineering_sync";
+  current.audit.push("human_approved");
+  approvals++;
+  rule.textContent=JSON.stringify(current,null,2);
+  log.textContent=`Approval log: ${approvals} approved draft. Activation still requires system sync.`;
+};
+draft.click();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+{
+  "name": "ai-product-portfolio-public",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/privacy-scan.mjs"
+  }
+}
+
