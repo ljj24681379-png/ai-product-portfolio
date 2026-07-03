@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitCheck Motion Coach: Real-Time Form Feedback</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4fbf7;color:#10251a}
+    main{max-width:1060px;margin:auto;padding:32px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .panel,.card{background:white;border:1px solid #cfe5d8;border-radius:8px;padding:16px}
+    label{font-weight:700;display:block;margin-bottom:6px}
+    input{width:100%;box-sizing:border-box;border:1px solid #b8d4c4;border-radius:7px;padding:10px}
+    button{background:#138a53;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer}
+    pre{white-space:pre-wrap;background:#10251a;color:#ecfff4;border-radius:8px;padding:14px;min-height:220px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>FitCheck Motion Coach</h1>
+  <p>Real-time form feedback prototype that turns synthetic movement signals into safe, reviewable coaching cues.</p>
+  <section class="grid">
+    <div class="card"><label>Knee Alignment</label><input id="knee" type="number" value="68"></div>
+    <div class="card"><label>Back Stability</label><input id="back" type="number" value="82"></div>
+    <div class="card"><label>Rhythm Consistency</label><input id="rhythm" type="number" value="59"></div>
+  </section>
+  <section class="panel">
+    <button id="coach">Generate feedback</button>
+    <pre id="feedback"></pre>
+  </section>
+</main>
+<script>
+function score(){
+  const k=Number(knee.value), b=Number(back.value), r=Number(rhythm.value);
+  const cues=[];
+  if(k<75) cues.push("Keep knee travel steadier during the lower half of the movement.");
+  if(b<75) cues.push("Slow the rep and keep upper-body position consistent.");
+  if(r<70) cues.push("Use a controlled tempo before adding speed.");
+  feedback.textContent=`FORM FEEDBACK CARD
+
+Observable cues
+${cues.map(c=>"- "+c).join("\n") || "- Movement signals look consistent in this sample."}
+
+Confidence
+- Knee alignment: ${k>=75?"good":"needs review"}
+- Back stability: ${b>=75?"good":"needs review"}
+- Rhythm: ${r>=70?"good":"needs review"}
+
+Safety boundary
+- This prototype gives training-form cues only.
+- It does not provide diagnosis, injury prediction, or medical advice.
+
+Next product step
+- Add before-and-after comparison and let users dismiss cues that do not match their training goal.`;
+}
+coach.onclick=score; score();
+</script>
+</body>
+</html>

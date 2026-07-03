@@ -1,4 +1,4 @@
-# Paper Format Copilot
+# Paper Format Copilot: Rule-First Document QA Assistant
 
 Rule-first academic document formatting assistant.
 
@@ -26,4 +26,3 @@ Open [index.html](index.html).
 ## Evaluation
 
 The test goal is practical: every sample input should produce stable issue categories and should never silently rewrite academic content.
-

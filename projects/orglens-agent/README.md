@@ -1,4 +1,4 @@
-# OrgLens Agent
+# OrgLens Agent: Headcount Or Workflow Decision Copilot
 
 AI-assisted organization diagnosis and hiring decision workflow.
 
@@ -32,4 +32,3 @@ The first public version uses synthetic cases:
 - conflicting goals
 
 Each case checks whether the recommendation distinguishes hiring from non-hiring alternatives.
-

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SignalDesk Research Agent: RAG Intelligence Desk</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f7f6f1;color:#1d2430}
+    main{max-width:1120px;margin:auto;padding:32px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+    .panel{background:white;border:1px solid #ddd8c9;border-radius:8px;padding:18px}
+    select,textarea{width:100%;box-sizing:border-box;border:1px solid #cfc7b4;border-radius:7px;padding:11px;margin-top:8px}
+    button{background:#7a4f18;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;margin-top:12px;cursor:pointer}
+    pre{white-space:pre-wrap;background:#1d2430;color:#f7f6f1;border-radius:8px;padding:14px;min-height:360px}
+    .pill{display:inline-block;border:1px solid #d9caa7;background:#fbf4df;border-radius:999px;padding:5px 8px;margin:4px;font-size:12px}
+    @media(max-width:850px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>SignalDesk Research Agent</h1>
+  <p>RAG intelligence desk that turns scattered product signals into cited decisions, confidence gaps, and next evidence requests.</p>
+  <div class="grid">
+    <section class="panel">
+      <label>Decision Question</label>
+      <select id="question">
+        <option>Should the team prioritize workflow automation for weekly reporting?</option>
+        <option>Which buyer segment shows the strongest urgency for an AI assistant?</option>
+        <option>What risk would block a self-serve launch?</option>
+      </select>
+      <label>Source Queue</label>
+      <textarea id="sources" rows="8">S1: Users repeat manual data cleanup before every weekly report.
+S2: Operations teams ask for audit trails before adopting AI summaries.
+S3: Smaller teams value speed, but enterprise teams ask for permissions and review history.
+S4: Competitor messaging focuses on generic chat, not workflow evidence.</textarea>
+      <button id="run">Generate research brief</button>
+      <p><span class="pill">RAG</span><span class="pill">source trail</span><span class="pill">evidence gaps</span></p>
+    </section>
+    <section class="panel"><pre id="brief"></pre></section>
+  </div>
+</main>
+<script>
+function buildBrief(){
+  const text=sources.value;
+  const audit=text.includes("audit")||text.includes("review");
+  brief.textContent=`RESEARCH BRIEF
+
+Question
+- ${question.value}
+
+Strongest signals
+- Manual reporting work is recurring, not one-time. [S1]
+- Adoption depends on review history and permission design. [S2, S3]
+- Differentiation should focus on workflow evidence instead of generic chat. [S4]
+
+Product implication
+- Prioritize an evidence-backed reporting workflow with source capture, reviewer approval, and reusable templates.
+
+Confidence
+- Medium-high for workflow pain.
+- ${audit?"High":"Medium"} for auditability as an enterprise requirement.
+
+Evidence gaps
+- Need usage-frequency numbers from at least two customer segments.
+- Need a failure-case review for hallucinated summaries before launch.
+
+Next experiment
+- Ship a 5-user concierge pilot where every generated brief must cite source snippets and mark low-confidence claims.`;
+}
+run.onclick=buildBrief; buildBrief();
+</script>
+</body>
+</html>

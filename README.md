@@ -1,22 +1,38 @@
-# AI Product Portfolio
+# AI Product Portfolio: 10 Shippable AI PM Case Prototypes
 
-This repository is a public, anonymized portfolio package for AI product management work.
+This repository is a public, anonymized portfolio package for AI product management work. It is designed to show product judgment, workflow design, evaluation thinking, and demo execution across agent, RAG, multimodal, operations, safety, and review-heavy AI products.
 
-It contains five rebuilt projects selected from a larger set of private resume and portfolio materials. All original author names, contact details, school labels, private company evidence, and source filenames have been removed. The projects keep the product thinking, workflow design, evaluation structure, and demo logic, but use neutral sample data.
+It contains ten rebuilt projects selected from a larger set of private portfolio materials. All original author names, contact details, school labels, private company evidence, and source filenames have been removed. The projects keep the product thinking, workflow design, evaluation structure, and demo logic, but use neutral sample data.
 
 ## Featured Projects
 
 | Project | Focus | Why It Matters |
 |---|---|---|
-| [ProofOS](projects/proofos/README.md) | Evidence-driven AI portfolio | Turns a static resume into a verifiable product case library with citation-aware answers. |
-| [OrgLens Agent](projects/orglens-agent/README.md) | Organization diagnosis agent | Shows how AI can support hiring and workflow decisions without replacing human approval. |
-| [Paper Format Copilot](projects/paper-format-copilot/README.md) | Rule + AI document formatting | Demonstrates a practical tool where deterministic rules remain the reliable fallback. |
-| [TrustOps Rule Copilot](projects/trustops-rule-copilot/README.md) | Content safety operations | Converts natural-language operations requests into auditable rule drafts. |
-| [Inspiration Map AI](projects/inspiration-map-ai/README.md) | Knowledge graph extraction | Turns messy notes into editable concepts, links, citations, and review tasks. |
+| [ProofOS: Evidence-Backed AI Portfolio Engine](projects/proofos/README.md) | Cited portfolio Q&A | Turns product work into evidence-backed answers, JD-fit maps, and visible confidence gaps. |
+| [SignalDesk Research Agent: RAG Intelligence Desk](projects/signaldesk-research-agent/README.md) | RAG research workflow | Converts scattered signals into cited product recommendations and evidence gaps. |
+| [OrgLens Agent: Headcount Or Workflow Decision Copilot](projects/orglens-agent/README.md) | Organization diagnosis | Separates hiring needs from workflow, automation, outsourcing, and approval decisions. |
+| [CommercePilot Copilot: AI Command Center For Marketplace Operations](projects/commercepilot-copilot/README.md) | Business operations copilot | Ranks pricing, inventory, and campaign actions while keeping approval risk visible. |
+| [ScenePulse Video Agent: Multimodal Highlight And Insight Builder](projects/scenepulse-video-agent/README.md) | Multimodal content workflow | Turns video-like scene signals into timestamped highlight plans and review queues. |
+| [Paper Format Copilot: Rule-First Document QA Assistant](projects/paper-format-copilot/README.md) | Rule + AI document QA | Shows where deterministic checks should lead and model explanations should assist. |
+| [TrustOps Rule Copilot: Natural-Language Policy To Audit-Ready Rules](projects/trustops-rule-copilot/README.md) | Content safety operations | Converts operations requests into conflict-checked rule drafts with approval logs. |
+| [FitCheck Motion Coach: Real-Time Form Feedback Prototype](projects/fitcheck-motion-coach/README.md) | Responsible motion feedback | Gives coaching cues from synthetic movement signals without unsafe health claims. |
+| [Inspiration Map AI: Source-Grounded Idea Graph Builder](projects/inspiration-map-ai/README.md) | Knowledge graph extraction | Turns messy notes into editable concepts, links, citations, and review tasks. |
+| [CareOps Device Agent: Explainable Alert Triage For Smart Devices](projects/careops-device-agent/README.md) | Device alert triage | Groups noisy device events into explainable incidents and owner actions. |
+
+## Benchmark-Inspired Improvements
+
+The portfolio structure was revised after reviewing public GitHub AI projects with strong presentation patterns:
+
+- OpenAI Cookbook: clear examples and guides that make the repo purpose obvious quickly.
+- Microsoft Generative AI For Beginners: topic-based modules with practical learning paths.
+- Applied ML: curated production examples organized for scanning and reuse.
+- AutoGPT: strong product-level framing around agents and user outcomes.
+
+Those patterns were adapted into this portfolio as stronger project titles, one-sentence value promises, visible AI boundaries, evaluation notes, and runnable static demos.
 
 ## Public Homepage
 
-The GitHub profile homepage copy is in [profile/README.md](profile/README.md). It is written to be used in a GitHub profile repository, or adapted into the pinned project descriptions.
+The GitHub profile homepage copy is in [profile/README.md](profile/README.md). It is written to be used in a GitHub profile repository, or adapted into pinned project descriptions.
 
 ## Run Locally
 
@@ -24,10 +40,15 @@ Each project is a static HTML prototype and can be opened directly in a browser:
 
 ```text
 projects/proofos/index.html
+projects/signaldesk-research-agent/index.html
 projects/orglens-agent/index.html
+projects/commercepilot-copilot/index.html
+projects/scenepulse-video-agent/index.html
 projects/paper-format-copilot/index.html
 projects/trustops-rule-copilot/index.html
+projects/fitcheck-motion-coach/index.html
 projects/inspiration-map-ai/index.html
+projects/careops-device-agent/index.html
 ```
 
 Run the privacy scan before publishing:
@@ -42,4 +63,3 @@ npm test
 - No third-party code from the source materials is copied as-is.
 - Metrics in demos are marked as sample, simulated, or evaluation-only unless they are generated by the demo itself.
 - The repository is intended as a rebuilt portfolio package, not a claim of ownership over the original source works.
-

@@ -1,4 +1,4 @@
-# ProofOS
+# ProofOS: Evidence-Backed AI Portfolio Engine
 
 Evidence-driven AI portfolio prototype.
 
@@ -35,4 +35,3 @@ The demo includes:
 ## Rebuild Notes
 
 This is a clean-room public prototype. It does not include source resumes, original author names, private contact data, or third-party project files.
-

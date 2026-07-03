@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CommercePilot Copilot: Marketplace Operations Command Center</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#eef4ff;color:#172033}
+    main{max-width:1120px;margin:auto;padding:32px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .panel,.card{background:white;border:1px solid #cfdbef;border-radius:8px;padding:16px}
+    label{font-weight:700;display:block;margin-bottom:6px}
+    input{width:100%;box-sizing:border-box;border:1px solid #bccae2;border-radius:7px;padding:10px}
+    button{background:#2056c9;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer}
+    pre{white-space:pre-wrap;background:#101828;color:#eef4ff;border-radius:8px;padding:14px;min-height:260px}
+    @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>CommercePilot Copilot</h1>
+  <p>Marketplace command center that ranks pricing, inventory, and campaign actions while keeping approval risk visible.</p>
+  <section class="grid">
+    <div class="card"><label>Stock Days</label><input id="stock" type="number" value="9"></div>
+    <div class="card"><label>Margin %</label><input id="margin" type="number" value="31"></div>
+    <div class="card"><label>Ad Cost Trend %</label><input id="ad" type="number" value="18"></div>
+    <div class="card"><label>Review Risk</label><input id="review" type="number" value="7"></div>
+  </section>
+  <section class="panel">
+    <button id="plan">Generate operations plan</button>
+    <pre id="out"></pre>
+  </section>
+</main>
+<script>
+function generate(){
+  const stockDays=Number(stock.value), marginPct=Number(margin.value), adTrend=Number(ad.value), reviewRisk=Number(review.value);
+  const actions=[];
+  if(stockDays<12) actions.push(["Restock guardrail","Pause aggressive discounting until stock recovery is confirmed","high"]);
+  if(adTrend>12) actions.push(["Campaign review","Shift budget toward high-margin keywords and cap low-conversion spend","medium"]);
+  if(reviewRisk>6) actions.push(["Quality theme check","Review latest feedback themes before launching a new promotion","high"]);
+  if(marginPct>28 && stockDays>7) actions.push(["Bundle test","Test a value bundle instead of a direct price cut","medium"]);
+  out.textContent=`OPERATIONS PLAN
+
+Scenario score
+- Stock pressure: ${stockDays<12?"high":"normal"}
+- Margin room: ${marginPct>28?"usable":"tight"}
+- Campaign pressure: ${adTrend>12?"rising":"stable"}
+- Review risk: ${reviewRisk>6?"needs review":"normal"}
+
+Prioritized actions
+${actions.map((a,i)=>`${i+1}. ${a[0]}: ${a[1]} | approval risk: ${a[2]}`).join("\n")}
+
+Human checkpoint
+- Operator must approve pricing, budget, and inventory changes.
+- Copilot output is a decision brief, not an automatic execution system.`;
+}
+plan.onclick=generate; generate();
+</script>
+</body>
+</html>

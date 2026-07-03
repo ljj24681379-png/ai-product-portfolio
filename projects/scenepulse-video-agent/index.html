@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScenePulse Video Agent: Multimodal Highlight Builder</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#111827;color:#f8fafc}
+    main{max-width:1120px;margin:auto;padding:32px 18px}
+    h1{font-size:46px;margin:0 0 8px}
+    .layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
+    .panel,.card{background:#1f2937;border:1px solid #374151;border-radius:8px;padding:16px}
+    select{width:100%;box-sizing:border-box;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:7px;padding:11px}
+    button{background:#38bdf8;color:#082f49;border:0;border-radius:7px;padding:10px 14px;font-weight:700;margin-top:12px;cursor:pointer}
+    .timeline{display:grid;gap:10px}
+    .bar{height:10px;background:#334155;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#38bdf8}
+    .tag{display:inline-block;font-size:12px;border:1px solid #475569;border-radius:999px;padding:4px 7px;margin:3px;color:#cbd5e1}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>ScenePulse Video Agent</h1>
+  <p>Multimodal highlight builder that keeps every clip tied to timestamps, confidence, and editorial review status.</p>
+  <div class="layout">
+    <section class="panel">
+      <label>Content Goal</label>
+      <select id="goal">
+        <option>Find product insight moments for a launch recap</option>
+        <option>Create short-form clips for user education</option>
+        <option>Identify risk moments needing manual review</option>
+      </select>
+      <button id="run">Build highlight plan</button>
+      <p><span class="tag">multimodal scoring</span><span class="tag">timestamp trace</span><span class="tag">review queue</span></p>
+    </section>
+    <section class="timeline" id="timeline"></section>
+  </div>
+</main>
+<script>
+const scenes=[
+  ["00:12","Problem setup","clear transcript, static visual",72],
+  ["01:46","User insight","strong quote, matching screen activity",91],
+  ["03:18","Feature reveal","visual change, high novelty",86],
+  ["05:02","Ambiguous claim","weak evidence, needs review",48]
+];
+function render(){
+  timeline.innerHTML=scenes.map(s=>`<article class="card"><h3>${s[0]} - ${s[1]}</h3><p>${s[2]}</p><div class="bar"><span style="width:${s[3]}%"></span></div><p><span class="tag">score ${s[3]}</span><span class="tag">${s[3]<60?"manual review":"candidate clip"}</span><span class="tag">${goal.value.split(" ").slice(0,3).join(" ")}</span></p></article>`).join("");
+}
+run.onclick=render; render();
+</script>
+</body>
+</html>

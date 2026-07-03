@@ -1,4 +1,4 @@
-# TrustOps Rule Copilot
+# TrustOps Rule Copilot: Natural-Language Policy To Audit-Ready Rules
 
 Content safety rule configuration prototype.
 
@@ -20,4 +20,3 @@ Open [index.html](index.html).
 - Rules are not activated automatically.
 - Conflict checks and audit logs are visible.
 - Demo data is synthetic.
-

@@ -1,4 +1,4 @@
-# Inspiration Map AI
+# Inspiration Map AI: Source-Grounded Idea Graph Builder
 
 Note-to-knowledge-map prototype.
 
@@ -25,4 +25,3 @@ Open [index.html](index.html).
 ## Rebuild Notes
 
 This version is rebuilt as a consolidated static app with neutral sample text and no original author metadata.
-
