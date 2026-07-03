@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Product Portfolio Demo Gallery</title>
+  <style>
+    :root{color-scheme:light;--ink:#182033;--muted:#5d6678;--line:#d8deea;--bg:#f6f8fb;--card:#fff;--accent:#155eef}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    main{max-width:1180px;margin:auto;padding:34px 18px 56px}
+    header{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:end;margin-bottom:24px}
+    h1{font-size:48px;line-height:1;margin:0 0 12px}
+    p{color:var(--muted);line-height:1.65}
+    .summary{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .metric{background:#eef4ff;border:1px solid #cfdbff;border-radius:8px;padding:12px}
+    .metric b{display:block;font-size:24px;color:#0f3f9e}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px}
+    .card h2{font-size:20px;margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:12px;color:#31415f;background:#f0f3f8;border:1px solid #d9e0ec;border-radius:999px;padding:5px 8px}
+    a.open{display:inline-flex;align-items:center;justify-content:center;width:max-content;background:var(--accent);color:white;text-decoration:none;border-radius:7px;padding:9px 12px;font-weight:700}
+    .note{margin-top:22px;background:#101828;color:#ecf3ff;border-radius:8px;padding:16px}
+    .note p{color:#c9d6ea;margin:0}
+    @media(max-width:850px){header,.grid{grid-template-columns:1fr}h1{font-size:38px}.metrics{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <section>
+      <h1>AI Product Portfolio Demo Gallery</h1>
+      <p>Ten anonymized AI product management prototypes, rebuilt as static demos with clear product value, synthetic data, visible AI boundaries, and review-oriented workflows.</p>
+    </section>
+    <aside class="summary">
+      <strong>Portfolio shape</strong>
+      <div class="metrics">
+        <div class="metric"><b>10</b><span>demos</span></div>
+        <div class="metric"><b>6</b><span>AI product patterns</span></div>
+        <div class="metric"><b>0</b><span>private data</span></div>
+      </div>
+    </aside>
+  </header>
+
+  <section class="grid">
+    <article class="card"><h2>ProofOS</h2><p>Evidence-backed portfolio Q&A with cited project cards, JD-fit mapping, and confidence gaps.</p><div class="tags"><span class="tag">portfolio AI</span><span class="tag">citations</span><span class="tag">evaluation</span></div><a class="open" href="projects/proofos/index.html">Open demo</a></article>
+    <article class="card"><h2>SignalDesk Research Agent</h2><p>RAG research desk that turns scattered signals into cited product recommendations and evidence gaps.</p><div class="tags"><span class="tag">RAG</span><span class="tag">research</span><span class="tag">decision brief</span></div><a class="open" href="projects/signaldesk-research-agent/index.html">Open demo</a></article>
+    <article class="card"><h2>OrgLens Agent</h2><p>Organization diagnosis copilot for deciding between hiring, workflow redesign, automation, and approval changes.</p><div class="tags"><span class="tag">agent workflow</span><span class="tag">B2B</span><span class="tag">approval</span></div><a class="open" href="projects/orglens-agent/index.html">Open demo</a></article>
+    <article class="card"><h2>CommercePilot Copilot</h2><p>Marketplace operations command center for prioritizing stock, margin, campaign, and review-risk actions.</p><div class="tags"><span class="tag">operations</span><span class="tag">risk scoring</span><span class="tag">business impact</span></div><a class="open" href="projects/commercepilot-copilot/index.html">Open demo</a></article>
+    <article class="card"><h2>ScenePulse Video Agent</h2><p>Multimodal highlight builder with scene timestamps, confidence scores, and editorial review queues.</p><div class="tags"><span class="tag">multimodal</span><span class="tag">video</span><span class="tag">review queue</span></div><a class="open" href="projects/scenepulse-video-agent/index.html">Open demo</a></article>
+    <article class="card"><h2>Paper Format Copilot</h2><p>Rule-first document QA assistant that separates deterministic checks from advisory AI explanations.</p><div class="tags"><span class="tag">rule fallback</span><span class="tag">document QA</span><span class="tag">explainability</span></div><a class="open" href="projects/paper-format-copilot/index.html">Open demo</a></article>
+    <article class="card"><h2>TrustOps Rule Copilot</h2><p>Policy-to-rule workflow that converts operations language into conflict-checked, auditable drafts.</p><div class="tags"><span class="tag">safety ops</span><span class="tag">rules</span><span class="tag">audit log</span></div><a class="open" href="projects/trustops-rule-copilot/index.html">Open demo</a></article>
+    <article class="card"><h2>FitCheck Motion Coach</h2><p>Responsible form-feedback prototype using synthetic motion metrics and clear safety boundaries.</p><div class="tags"><span class="tag">motion feedback</span><span class="tag">responsible AI</span><span class="tag">synthetic data</span></div><a class="open" href="projects/fitcheck-motion-coach/index.html">Open demo</a></article>
+    <article class="card"><h2>Inspiration Map AI</h2><p>Source-grounded idea graph builder that turns messy notes into concepts, links, citations, and tasks.</p><div class="tags"><span class="tag">knowledge graph</span><span class="tag">structured output</span><span class="tag">editing</span></div><a class="open" href="projects/inspiration-map-ai/index.html">Open demo</a></article>
+    <article class="card"><h2>CareOps Device Agent</h2><p>Explainable alert triage that groups noisy device events into owner-controlled actions.</p><div class="tags"><span class="tag">device agent</span><span class="tag">triage</span><span class="tag">owner control</span></div><a class="open" href="projects/careops-device-agent/index.html">Open demo</a></article>
+  </section>
+
+  <section class="note">
+    <p>All demos are static prototypes and use synthetic sample data. They are designed to show AI product thinking, not to process private user data.</p>
+  </section>
+</main>
+</body>
+</html>

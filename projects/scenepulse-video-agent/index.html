@@ -15,11 +15,14 @@
     .timeline{display:grid;gap:10px}
     .bar{height:10px;background:#334155;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#38bdf8}
     .tag{display:inline-block;font-size:12px;border:1px solid #475569;border-radius:999px;padding:4px 7px;margin:3px;color:#cbd5e1}
+    .demo-nav{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px;padding:10px 0;border-bottom:1px solid #374151;color:#cbd5e1;font-size:14px}
+    .demo-nav a{color:#38bdf8;text-decoration:none;font-weight:700}
     @media(max-width:850px){.layout{grid-template-columns:1fr}h1{font-size:38px}}
   </style>
 </head>
 <body>
 <main>
+  <nav class="demo-nav"><a href="../../index.html">Back to demo gallery</a><span>Static prototype · synthetic data</span></nav>
   <h1>ScenePulse Video Agent</h1>
   <p>Multimodal highlight builder that keeps every clip tied to timestamps, confidence, and editorial review status.</p>
   <div class="layout">

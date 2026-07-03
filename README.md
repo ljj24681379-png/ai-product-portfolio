@@ -36,7 +36,13 @@ The GitHub profile homepage copy is in [profile/README.md](profile/README.md). I
 
 ## Run Locally
 
-Each project is a static HTML prototype and can be opened directly in a browser:
+Open the demo gallery first:
+
+```text
+index.html
+```
+
+Each project is also a static HTML prototype and can be opened directly in a browser:
 
 ```text
 projects/proofos/index.html
